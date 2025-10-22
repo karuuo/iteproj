@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WAXEN | Premium Watch Collection</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="jeffr.css">
+</head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <img src="naur.png" alt="Waxen Logo" class="logo">
+            <div class="header-text">
+                <h1>WAXEN</h1>
+                <p>Luxury Watch Collection</p>
+            </div>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#collection">Collection</a></li>
+                <li><a href="#about" id="aboutLink">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-text">
+            <h2>Discover Timeless Elegance</h2>
+            <p>Crafted with precision. Designed for perfection.</p>
+            <a href="#collection" class="btn">Explore Collection</a>
+        </div>
+    </section>
+
+        <section id="collection" class="watch-collection">
+    <h2 class="section-title">Watch Collection</h2>
+    <div class="carousel-container">
+      <button class="carousel-btn prev">&#10094;</button>
+
+      <div class="watch-track">
+        <div class="watch-card">
+          <img src="watpgch1.j-removebg-preview.png" alt="Watch 1" />
+          <h3>Classic Black</h3>
+       
+        </div>
+
+        <div class="watch-card">
+          <img src="watch2-removebg-preview.png" alt="Watch 2" />
+          <h3>Silver Chrono</h3>
+         
+        </div>
+
+        <div class="watch-card">
+          <img src="silvers.png" alt="Watch 3" />
+          <h3>Gold Edition</h3>
+        
+        </div>
+
+        <div class="watch-card">
+          <img src="watchgold.png" alt="Watch 4" />
+          <h3>Midnight Blue</h3>
+        
+        </div>
+
+        <div class="watch-card">
+          <img src="pinkgold.png" alt="Watch 5" />
+          <h3>Rose Gold</h3>
+       
+        </div>
+
+        <div class="watch-card">
+          <img src="midwatch-removebg-preview.png" alt="Watch 6" />
+          <h3>Sport Chrono</h3>
+       
+        </div>
+
+        <div class="watch-card">
+          <img src="blueew-removebg-preview.png" alt="Watch 7" />
+          <h3>Ocean Silver</h3>
+         
+        </div>
+
+        <div class="watch-card">
+          <img src="blueblue.png" alt="Watch 8" />
+          <h3>Modern Steel</h3>
+          
+        </div>
+
+        <div class="watch-card">
+          <img src="brownblue.png" alt="Watch 9" />
+          <h3>Elegant Brown</h3>
+          
+        </div>
+
+        <div class="watch-card">
+          <img src="brownlightb.png" alt="Watch 10" />
+          <h3>Matte Black</h3>
+          
+        </div>
+      </div>
+
+      <button class="carousel-btn next">&#10095;</button>
+    </div>
+  </section>
+
+    <section id="video-ad">
+        <h2>Experience WAXEN in Motion</h2>
+        <div class="video-container">
+            <video controls autoplay muted loop>
+                <source src="ads.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </section>
+
+<section id="about" style="display:none;">
+  <h2>About WAXEN</h2>
+  <p>At WAXEN, we celebrate the art of precision and style. 
+  Our curated watch collection reflects craftsmanship, luxury, and innovation — 
+  designed for those who value elegance in every moment.</p>
+</section>
+
+<section id="contact">
+  <h2>Contact Us</h2>
+  <p>Email: <a href="mailto:info@waxen.com">info@waxen.com</a></p>
+  <p>Phone: +63 912 345 6789</p>
+  <p>Business Hours: Monday – Saturday | 9:00 AM – 7:00 PM</p>
+  <p>Address: 2nd Floor, Grand Pavilion Mall, Manila, Philippines</p>
+  <p>Follow us: 
+    <a href="#">Facebook</a> |
+    <a href="#">Instagram</a> |
+    <a href="#">TikTok</a>
+  </p>
+
+  <form id="contactForm" class="contact-form">
+    <h3>Send a Message</h3>
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="email" id="email" placeholder="Your Email" required>
+    <textarea id="message" placeholder="Your Message..." required></textarea>
+    <button type="submit" class="btn">Send Message</button>
+    <p id="formStatus" class="form-status"></p>
+  </form>
+</section>
+
+    <footer>
+        <p>&copy; 2025 WAXEN Watches | All Rights Reserved</p>
+    </footer>
+
+    <script>
+        const track = document.querySelector('.watch-track');
+        const cards = document.querySelectorAll('.watch-card');
+        const nextBtn = document.querySelector('.next');
+        const prevBtn = document.querySelector('.prev');
+        
+        let currentIndex = 0;
+        const totalCards = cards.length;
+        const visibleCards = 3;
+
+        function updateCarousel() {
+            const offset = -currentIndex * (cards[0].offsetWidth + 24);
+            track.style.transform = `translateX(${offset}px)`;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            currentIndex++;
+            if (currentIndex > totalCards - visibleCards) {
+                currentIndex = 0;
+            }
+            updateCarousel();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            currentIndex--;
+            if (currentIndex < 0) {
+                currentIndex = totalCards - visibleCards;
+            }
+            updateCarousel();
+        });
+
+        window.addEventListener('resize', updateCarousel);
+
+        
+
+    </script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const track = document.querySelector('.watch-track');
+    const cards = document.querySelectorAll('.watch-card');
+    const nextBtn = document.querySelector('.next');
+    const prevBtn = document.querySelector('.prev');
+
+    let currentIndex = 0;
+    const totalCards = cards.length;
+    let visibleCards = 3;
+
+    function updateVisibleCards() {
+        if (window.innerWidth < 768) visibleCards = 1;
+        else if (window.innerWidth < 992) visibleCards = 2;
+        else visibleCards = 3;
+    }
+
+    function updateCarousel() {
+        const cardStyle = window.getComputedStyle(cards[0]);
+        const cardWidth = cards[0].offsetWidth
+            + parseInt(cardStyle.marginLeft)
+            + parseInt(cardStyle.marginRight);
+        const offset = -currentIndex * cardWidth;
+        track.style.transform = `translateX(${offset}px)`;
+    }
+
+    if (nextBtn && prevBtn) {
+        nextBtn.addEventListener('click', () => {
+            currentIndex++;
+            if (currentIndex > totalCards - visibleCards) currentIndex = 0;
+            updateCarousel();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            currentIndex--;
+            if (currentIndex < 0) currentIndex = totalCards - visibleCards;
+            updateCarousel();
+        });
+    }
+
+    window.addEventListener('resize', () => {
+        updateVisibleCards();
+        if (currentIndex > totalCards - visibleCards) {
+            currentIndex = totalCards - visibleCards;
+        }
+        updateCarousel();
+    });
+
+    updateVisibleCards();
+    updateCarousel();
+
+    const aboutLink = document.getElementById('aboutLink');
+
+    if (aboutLink) {
+        const aboutModal = document.createElement('div');
+        aboutModal.id = 'aboutModal';
+        aboutModal.classList.add('modal');
+        aboutModal.innerHTML = `
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>About WAXEN</h2>
+                <p><strong>WAXEN Watches</strong> is built on passion, craftsmanship, and timeless design. Each watch represents dedication to precision and modern style.</p>
+                <p>This brand was founded by <strong>Jefferson Relloso</strong>, a proud graduate of <strong>Bestlink College of the Philippines</strong>.</p>
+                <p>Launched officially on <strong>October 2025</strong>, WAXEN embodies the spirit of elegance and excellence in every tick.</p>
+                <p>“Time is luxury — and WAXEN makes every second count.”</p>
+            </div>
+        `;
+        document.body.appendChild(aboutModal);
+
+        const closeBtn = aboutModal.querySelector('.close');
+        const modalContent = aboutModal.querySelector('.modal-content');
+
+        aboutLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            aboutModal.style.display = 'flex';
+            setTimeout(() => {
+                modalContent.classList.add('show');
+            }, 10);
+        });
+
+        closeBtn.addEventListener('click', () => {
+            modalContent.classList.remove('show');
+            setTimeout(() => {
+                aboutModal.style.display = 'none';
+            }, 300);
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === aboutModal) {
+                modalContent.classList.remove('show');
+                setTimeout(() => {
+                    aboutModal.style.display = 'none';
+                }, 300);
+            }
+        });
+    }
+
+    const sendBtn = document.querySelector('#sendMessage');
+    if (sendBtn) {
+        sendBtn.addEventListener('click', () => {
+            const name = document.querySelector('#name').value.trim();
+            const email = document.querySelector('#email').value.trim();
+            const message = document.querySelector('#message').value.trim();
+
+            if (!name || !email || !message) {
+                alert("Please fill out all fields before sending.");
+                return;
+            }
+
+            alert(`✅ Message sent successfully!\n\nFrom: ${name}\nEmail: ${email}\nMessage: ${message}`);
+            document.querySelector('#name').value = '';
+            document.querySelector('#email').value = '';
+            document.querySelector('#message').value = '';
+        });
+    }
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const track = document.querySelector('.watch-track');
+    const cards = document.querySelectorAll('.watch-card');
+    const nextBtn = document.querySelector('.next');
+    const prevBtn = document.querySelector('.prev');
+
+    let currentIndex = 0;
+    const totalCards = cards.length;
+    let visibleCards = 3;
+
+    function updateVisibleCards() {
+        if (window.innerWidth < 768) visibleCards = 1;
+        else if (window.innerWidth < 992) visibleCards = 2;
+        else visibleCards = 3;
+    }
+
+    function updateCarousel() {
+        const cardStyle = window.getComputedStyle(cards[0]);
+        const cardWidth = cards[0].offsetWidth
+            + parseInt(cardStyle.marginLeft)
+            + parseInt(cardStyle.marginRight);
+        const offset = -currentIndex * cardWidth;
+        track.style.transform = `translateX(${offset}px)`;
+    }
+
+    nextBtn.addEventListener('click', () => {
+        currentIndex++;
+        if (currentIndex > totalCards - visibleCards) currentIndex = 0;
+        updateCarousel();
+    });
+
+    prevBtn.addEventListener('click', () => {
+        currentIndex--;
+        if (currentIndex < 0) currentIndex = totalCards - visibleCards;
+        updateCarousel();
+    });
+
+    // Handle resizing
+    window.addEventListener('resize', () => {
+        updateVisibleCards();
+        if (currentIndex > totalCards - visibleCards) {
+            currentIndex = totalCards - visibleCards;
+        }
+        updateCarousel();
+    });
+
+    updateVisibleCards();
+    updateCarousel();
+
+    const aboutLink = document.querySelector('a[href="#about"]');
+    const aboutModal = document.getElementById("aboutModal");
+    const aboutClose = document.querySelector(".close-about");
+
+    if (aboutLink && aboutModal) {
+        aboutLink.addEventListener("click", (e) => {
+            e.preventDefault();
+            aboutModal.style.display = "flex";
+            aboutModal.classList.add("show");
+        });
+
+        aboutClose.addEventListener("click", () => {
+            aboutModal.classList.remove("show");
+            setTimeout(() => (aboutModal.style.display = "none"), 300);
+        });
+    }
+
+    const contactLink = document.querySelector('a[href="#contact"]');
+    const contactModal = document.getElementById("contactModal");
+    const contactClose = document.querySelector(".close-contact");
+
+    if (contactLink && contactModal) {
+        contactLink.addEventListener("click", (e) => {
+            e.preventDefault();
+            contactModal.style.display = "flex";
+            contactModal.classList.add("show");
+        });
+
+        contactClose.addEventListener("click", () => {
+            contactModal.classList.remove("show");
+            setTimeout(() => (contactModal.style.display = "none"), 300);
+        });
+    }
+
+    const navLinks = document.querySelectorAll('a[href^="#"]');
+    navLinks.forEach(link => {
+        link.addEventListener("click", (e) => {
+            const targetId = link.getAttribute("href");
+            const targetSection = document.querySelector(targetId);
+
+            if (targetId === "#about" || targetId === "#contact") return;
+
+            if (targetSection) {
+                e.preventDefault();
+                window.scrollTo({
+                    top: targetSection.offsetTop - 50,
+                    behavior: "smooth"
+                });
+            }
+        });
+    });
+});
+</script>
+
+
+</body>
+</html>
